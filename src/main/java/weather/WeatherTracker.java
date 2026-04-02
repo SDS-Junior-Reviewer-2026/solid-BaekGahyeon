@@ -1,4 +1,7 @@
 package weather;
+import weather.WeatherFactory;
+
+import static weather.WeatherFactory.weatherAlert;
 
 public class WeatherTracker {
     String currentConditions;
@@ -12,13 +15,10 @@ public class WeatherTracker {
 
     public void setCurrentConditions(String weatherDescription) {
         this.currentConditions = weatherDescription;
-        if (weatherDescription == "rainy") {
-            String alert = phone.generateWeatherAlert(weatherDescription);
-            System.out.print(alert);
-        }
-        if (weatherDescription == "sunny") {
-            String alert = email.generateWeatherAlert(weatherDescription);
-            System.out.print(alert);
-        }
+
+        System.out.print(weatherAlert(weatherDescription).generateWeatherAlert(weatherDescription));
+
     }
+
+
 }
